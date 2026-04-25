@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LX COMUNIDAD - Ofuscador Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            font-family: 'Segoe UI', monospace;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(10, 14, 27, 0.9);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            flex-wrap: wrap;
+        }
+
+        .lx-badge {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #0a0e27;
+        }
+
+        .lx-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: rgba(78, 205, 196, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: #4ecdc4;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: rgba(10, 14, 23, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .panel-title {
+            color: #4ecdc4;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .char-count {
+            color: #8b93b0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 350px;
+            background: #070b14;
+            border: 1px solid #2a2f45;
+            border-radius: 12px;
+            padding: 15px;
+            color: #e0e5ff;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2a2f45, #1a1f35);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            color: #e0e5ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            border-color: #4ecdc4;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            color: #0a0e27;
+            border: none;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid #4ecdc4;
+        }
+
+        .mode-btn.active {
+            background: #4ecdc4;
+            color: #0a0e27;
+        }
+
+        .executor-select {
+            margin-top: 15px;
+            padding: 10px;
+            background: #070b14;
+            border: 1px solid #4ecdc4;
+            border-radius: 10px;
+            color: #e0e5ff;
+            width: 100%;
+            font-family: monospace;
+        }
+
+        .link-box {
+            background: #070b14;
+            border: 2px solid #4ecdc4;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4ecdc4;
+            color: #0a0e27;
+            padding: 12px 24px;
+            border-radius: 10px;
+            animation: fadeOut 3s ease forwards;
+            z-index: 1000;
+            font-weight: bold;
+        }
+
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #0a0e27;
+            border: 2px solid #4ecdc4;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #4ecdc4;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c7293;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-area">
+                <span class="lx-badge">LX</span>
+                <span class="lx-title">COMUNIDAD</span>
+            </div>
+            <div class="badge">🔒 Ofuscador Profesional v5.0</div>
+        </div>
+
+        <div class="main-grid">
+            <!-- Panel izquierdo -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">📝 Código Original</div>
+                    <div class="char-count" id="inputCount">0 caracteres</div>
+                </div>
+                <textarea id="inputCode" placeholder="-- Pega tu script de Roblox aquí..."></textarea>
+                
+                <!-- Botones de modo: Normal / Profesional / Visible -->
+                <div class="mode-buttons">
+                    <button id="normalModeBtn" class="mode-btn active" onclick="setMode('normal')">🔓 Normal</button>
+                    <button id="profesionalModeBtn" class="mode-btn" onclick="setMode('profesional')">🔒 Profesional</button>
+                    <button id="visibleModeBtn" class="mode-btn" onclick="setMode('visible')">👁️ Visible</button>
+                </div>
+                
+                <!-- Selector de executor (actualizado sin Krnl) -->
+                <select id="executorSelect" class="executor-select" onchange="changeExecutor()">
+                    <option value="delta">🔴 Delta Executor</option>
+                    <option value="solara">🟣 Solara</option>
+                    <option value="arceus">🟢 Arceus X</option>
+                    <option value="codex">🔵 CodeX</option>
+                    <option value="evon">🟠 Evon</option>
+                    <option value="vega">🟡 Vega X</option>
+                    <option value="hydrogen">⚪ Hydrogen</option>
+                </select>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="obfuscate()">✨ Ofuscar</button>
+                    <button onclick="clearInput()">🗑️ Limpiar</button>
+                    <button onclick="loadExample()">📋 Ejemplo</button>
+                </div>
+                
+                <div id="obfuscatedArea" style="display:none; margin-top:15px;">
+                    <div class="panel-header">
+                        <div class="panel-title">🔒 Código Ofuscado</div>
+                        <div class="char-count" id="outputCount">0 caracteres</div>
+                    </div>
+                    <textarea id="outputCode" readonly style="height:200px;"></textarea>
+                    <button onclick="copyOutput()">📋 Copiar Ofuscado</button>
+                </div>
+            </div>
+
+            <!-- Panel derecho - Generar Link -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">🔗 Generar Link RAW</div>
+                </div>
+                <textarea id="linkCode" placeholder="El código ofuscado aparecerá aquí automáticamente después de ofuscar..."></textarea>
+                <button class="btn-primary" onclick="generarLink()">🔗 Generar Link y Confirmar</button>
+                <div id="linkResult" style="display:none; margin-top:15px;"></div>
+            </div>
+        </div>
+
+        <!-- Comando para executor -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">🎮 Comando para tu Executor</div>
+            </div>
+            <input type="text" id="executorCommand" readonly placeholder="Primero genera un link..." style="width:100%; padding:12px; background:#070b14; border:1px solid #4ecdc4; border-radius:10px; color:#4ecdc4; font-family:monospace;">
+            <button onclick="copiarComando()" style="margin-top:10px;">📋 Copiar Comando</button>
+        </div>
+
+        <div class="footer">
+            <p>LX COMUNIDAD © 2024 - Ofuscador Profesional | Normal (parcial) | Profesional (total) | Visible (mayoría visible)</p>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading">
+        <div class="spinner"></div>
+        <h3 style="color:#4ecdc4; margin-top:20px;">Procesando...</h3>
+        <p style="color:#8b93b0;">Esto tomará 2 segundos</p>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentMode = 'normal';
+        let currentExecutor = 'delta';
+        let currentObfuscatedCode = '';
+        let scriptsGuardados = JSON.parse(localStorage.getItem('lx_scripts') || '{}');
+        
+        const inputCode = document.getElementById('inputCode');
+        const outputCode = document.getElementById('outputCode');
+        const inputCount = document.getElementById('inputCount');
+        const outputCount = document.getElementById('outputCount');
+        const linkCode = document.getElementById('linkCode');
+        
+        // Palabras reservadas de Lua/Roblox
+        const reserved = new Set([
+            'local', 'function', 'end', 'if', 'then', 'else', 'elseif', 'for', 'while', 'do',
+            'true', 'false', 'nil', 'return', 'break', 'and', 'or', 'not', 'in', 'repeat', 'until',
+            'game', 'workspace', 'Players', 'Instance', 'Color3', 'UDim2', 'Vector3', 'CFrame',
+            'Enum', 'task', 'wait', 'print', 'GetService', 'WaitForChild', 'fromRGB', 'new',
+            'MouseButton1Click', 'Connect', 'Destroy', 'Teleport', 'Shutdown', 'PlaceId'
+        ]);
+        
+        function updateInputCount() {
+            inputCount.textContent = inputCode.value.length + ' caracteres';
+        }
+        
+        inputCode.addEventListener('input', updateInputCount);
+        
+        // Cambiar modo de ofuscación
+        function setMode(mode) {
+            currentMode = mode;
+            showLoading();
+            
+            setTimeout(() => {
+                document.getElementById('normalModeBtn').classList.remove('active');
+                document.getElementById('profesionalModeBtn').classList.remove('active');
+                document.getElementById('visibleModeBtn').classList.remove('active');
+                
+                if (mode === 'normal') {
+                    document.getElementById('normalModeBtn').classList.add('active');
+                    showToast('🔓 Modo Normal activado - Código parcialmente oculto');
+                } else if (mode === 'profesional') {
+                    document.getElementById('profesionalModeBtn').classList.add('active');
+                    showToast('🔒 Modo Profesional activado - Código completamente oculto');
+                    // Efecto: el área de código desaparece 2 segundos
+                    document.getElementById('inputCode').style.transition = 'opacity 0.5s';
+                    document.getElementById('inputCode').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('inputCode').style.opacity = '1';
+                    }, 2000);
+                } else if (mode === 'visible') {
+                    document.getElementById('visibleModeBtn').classList.add('active');
+                    showToast('👁️ Modo Visible activado - Mayor parte del código visible');
+                }
+                hideLoading();
+            }, 2000);
+        }
+        
+        // Cambiar executor (efecto visual)
+        function changeExecutor() {
+            currentExecutor = document.getElementById('executorSelect').value;
+            showLoading();
+            setTimeout(() => {
+                let msg = '';
+                switch(currentExecutor) {
+                    case 'delta': msg = '🔴 Delta Executor - Modo optimizado activado'; break;
+                    case 'solara': msg = '🟣 Solara - Compatibilidad total'; break;
+                    case 'arceus': msg = '🟢 Arceus X - Adaptado correctamente'; break;
+                    case 'codex': msg = '🔵 CodeX - Funcionamiento asegurado'; break;
+                    case 'evon': msg = '🟠 Evon - Estable y rápido'; break;
+                    case 'vega': msg = '🟡 Vega X - Modo compatible'; break;
+                    case 'hydrogen': msg = '⚪ Hydrogen - Listo para usar'; break;
+                }
+                showToast(msg);
+                hideLoading();
+            }, 2000);
+        }
+        
+        // Ofuscar según el modo seleccionado
+        function obfuscate() {
+            let code = inputCode.value;
+            if (code.trim() === '') {
+                showToast('❌ Escribe o pega código primero');
+                return;
+            }
+            
+            showLoading();
+            
+            setTimeout(() => {
+                try {
+                    let result = code;
+                    
+                    if (currentMode === 'normal') {
+                        // Modo Normal: cambia algunas variables (parcial)
+                        let varMap = new Map();
+                        let counter = 0;
+                        let regex = /\blocal\s+([a-zA-Z_][a-zA-Z0-9_]*)\b/g;
+                        let match;
+                        while ((match = regex.exec(code)) !== null && counter < 4) {
+                            let varName = match[1];
+                            if (!reserved.has(varName) && !varMap.has(varName)) {
+                                varMap.set(varName, '_' + counter.toString(16).toUpperCase());
+                                counter++;
+                            }
+                        }
+                        varMap.forEach((newName, oldName) => {
+                            let re = new RegExp('\\b' + oldName + '\\b', 'g');
+                            result = result.replace(re, newName);
+                        });
+                        showToast('🔓 Modo Normal: Ofuscación parcial completa');
+                        
+                    } else if (currentMode === 'profesional') {
+                        // Modo Profesional: ofusca TODO (variables + strings)
+                        let varMap = new Map();
+                        let counter = 0;
+                        let regex = /\blocal\s+([a-zA-Z_][a-zA-Z0-9_]*)\b/g;
+                        let match;
+                        while ((match = regex.exec(code)) !== null) {
+                            let varName = match[1];
+                            if (!reserved.has(varName) && !varMap.has(varName)) {
+                                let randomSuffix = Math.random().toString(36).substring(2, 6);
+                                varMap.set(varName, '_0x' + counter.toString(16) + randomSuffix);
+                                counter++;
+                            }
+                        }
+                        varMap.forEach((newName, oldName) => {
+                            let re = new RegExp('\\b' + oldName + '\\b', 'g');
+                            result = result.replace(re, newName);
+                        });
+                        // Convertir strings a hexadecimal
+                        result = result.replace(/"(.*?)"/g, function(match, str) {
+                            let hex = '';
+                            for (let i = 0; i < str.length; i++) {
+                                hex += '\\x' + str.charCodeAt(i).toString(16).padStart(2, '0');
+                            }
+                            return '"' + hex + '"';
+                        });
+                        result = result.replace(/'(.*?)'/g, function(match, str) {
+                            let hex = '';
+                            for (let i = 0; i < str.length; i++) {
+                                hex += '\\x' + str.charCodeAt(i).toString(16).padStart(2, '0');
+                            }
+                            return '"' + hex + '"';
+                        });
+                        showToast('🔒 Modo Profesional: Ofuscación total completada');
+                        
+                    } else if (currentMode === 'visible') {
+                        // Modo Visible: solo números ofuscados
+                        result = result.replace(/\b(\d+)\b/g, function(match) {
+                            if (match.length > 1 && parseInt(match) < 1000) {
+                                return '0x' + parseInt(match).toString(16);
+                            }
+                            return match;
+                        });
+                        showToast('👁️ Modo Visible: Números ofuscados, el resto visible');
+                    }
+                    
+                    currentObfuscatedCode = result;
+                    outputCode.value = result;
+                    linkCode.value = result;
+                    document.getElementById('obfuscatedArea').style.display = 'block';
+                    outputCount.textContent = result.length + ' caracteres';
+                    
+                } catch(e) {
+                    showToast('❌ Error al ofuscar: ' + e.message);
+                }
+                hideLoading();
+            }, 2000);
+        }
+        
+        // Generar link RAW
+        function generarLink() {
+            let code = linkCode.value;
+            if (code.trim() === '') {
+                showToast('❌ Primero ofusca el código');
+                return;
+            }
+            
+            let confirmar = confirm('⚠️ ¿Confirmas generar el link? El link será válido mientras no borres caché.');
+            
+            if (confirmar) {
+                showLoading();
+                setTimeout(() => {
+                    try {
+                        let id = Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
+                        scriptsGuardados[id] = code;
+                        localStorage.setItem('lx_scripts', JSON.stringify(scriptsGuardados));
+                        
+                        let rawLink = window.location.origin + window.location.pathname + '?raw=' + id;
+                        
+                        document.getElementById('linkResult').innerHTML = `
+                            <div class="link-box">
+              
